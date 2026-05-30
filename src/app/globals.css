@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f6f1e7; /* warm ivory */
+  --foreground: #2a2620; /* warm ink */
+  --accent: #c16a48; /* clay */
+  --accent-soft: #f3dfd2;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #efe7d7;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8c9b2;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c16a48;
+}
+
+::selection {
+  background: rgba(193, 106, 72, 0.22);
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* ---------- Reusable components ---------- */
+.panel {
+  @apply rounded-2xl border border-brand-border bg-brand-surface shadow-card;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-clay-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-clay-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600 disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-brand-border bg-brand-surface px-5 py-2.5 text-sm font-semibold text-brand-slate transition hover:border-clay-300 hover:bg-clay-50;
+}
+
+.sign-textarea {
+  @apply w-full resize-none rounded-xl border border-brand-border bg-brand-surface text-brand-ink outline-none transition placeholder:text-brand-muted/70 focus:border-clay-400 focus:ring-2 focus:ring-clay-400/25;
+}
+
+.status-active {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c16a48;
+  box-shadow: 0 0 0 3px rgba(193, 106, 72, 0.22);
+}
+.status-inactive {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b8ab95;
+}
+.status-error {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d9534f;
+}
+
+/* ---------- Animated logo ---------- */
+@keyframes logo-glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 16px rgba(193, 106, 72, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 38px rgba(193, 106, 72, 0.72));
+  }
+}
+.logo-glow {
+  animation: logo-glow-pulse 4.5s ease-in-out infinite;
+}
+
+@keyframes logo-emit {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+.logo-emit {
+  transform-box: fill-box;
+  transform-origin: 50% 45%;
+}
+.logo-emit-1 {
+  animation: logo-emit 3.4s ease-out infinite;
+}
+.logo-emit-2 {
+  animation: logo-emit 3.4s ease-out infinite 1.7s;
+}
+
+/* ---------- Hero ambience (warm, unified) ---------- */
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(5%, -7%, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-6%, 4%, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.7;
+  will-change: transform;
+  animation: aurora-drift 20s ease-in-out infinite;
+}
+
+/* Concentric rings echoing the logo's sound waves */
+@keyframes ring-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.9);
+    opacity: 0;
+  }
+}
+.hero-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  border: 1px solid rgba(193, 106, 72, 0.35);
+  animation: ring-expand 6s ease-out infinite;
+}
+
+/* Faint warm dot grid, fading at the edges */
+.hero-grid {
+  background-image: radial-gradient(rgba(143, 69, 48, 0.14) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 35%, transparent 78%);
+}
+
+/* Subtle film grain for warmth */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Animated gradient text — warm clay tones only */
+.text-gradient {
+  background: linear-gradient(100deg, #c16a48, #d89e80, #8f4530, #c16a48);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 7s linear infinite;
+}
+@keyframes shimmer-text {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Glowing primary CTA */
+.btn-glow {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-clay-600 px-7 py-3 text-base font-semibold text-white transition;
+  box-shadow: 0 0 0 1px rgba(193, 106, 72, 0.35), 0 14px 38px -8px rgba(193, 106, 72, 0.55);
+}
+.btn-glow:hover {
+  background: #8f4530;
+  box-shadow: 0 0 0 1px rgba(143, 69, 48, 0.5), 0 18px 50px -8px rgba(143, 69, 48, 0.7);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-clay-300 bg-clay-50/60 px-7 py-3 text-base font-semibold text-clay-800 backdrop-blur-sm transition hover:border-clay-400 hover:bg-clay-100;
+}
+
+@keyframes scroll-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+.scroll-dot {
+  animation: scroll-bob 1.8s ease-in-out infinite;
+}
+
+/* ---------- "Built by Gravity" — orbiting moon ---------- */
+@keyframes gravity-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.gravity-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  margin-top: -120px;
+  pointer-events: none;
+  animation: gravity-orbit 9s linear infinite;
+}
+.gravity-moon {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin-top: -6px;
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  background: #c16a48;
+  box-shadow: 0 0 16px rgba(193, 106, 72, 0.8);
+}
+.gravity-moon::after {
+  /* faint trailing comet glow */
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 9999px;
+  background: #f3dfd2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-glow,
+  .logo-emit-1,
+  .logo-emit-2,
+  .aurora-blob,
+  .hero-ring,
+  .text-gradient,
+  .scroll-dot,
+  .gravity-orbit {
+    animation: none !important;
+  }
+}
